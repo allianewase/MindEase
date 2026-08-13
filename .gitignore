@@ -1,0 +1,36 @@
+# Secrets — this repo is public. Nothing here is recoverable once committed.
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.vite/
+
+# Local database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Prisma generated client
+apps/api/src/generated/
+.prisma/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Deploy
+.vercel
