@@ -12,11 +12,12 @@
     "dev": "npm run build:shared && concurrently -n api,web -c cyan,magenta \"npm run dev -w @mindease/api\" \"npm run dev -w @mindease/web\"",
     "build": "npm run build:shared && npm run build -w @mindease/api && npm run build -w @mindease/web",
     "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present",
-    "db:generate": "prisma generate --schema apps/api/prisma/schema.prisma",
-    "db:migrate": "prisma migrate dev --schema apps/api/prisma/schema.prisma",
-    "db:deploy": "prisma migrate deploy --schema apps/api/prisma/schema.prisma",
-    "db:seed": "tsx apps/api/prisma/seed.ts",
-    "db:studio": "prisma studio --schema apps/api/prisma/schema.prisma",
+    "_comment": "db:* run inside apps/api so Prisma finds apps/api/.env — it only looks in the schema's directory and the working directory.",
+    "db:generate": "npm run db:generate -w @mindease/api",
+    "db:migrate": "npm run db:migrate -w @mindease/api",
+    "db:deploy": "npm run db:deploy -w @mindease/api",
+    "db:seed": "npm run db:seed -w @mindease/api",
+    "db:studio": "npm run db:studio -w @mindease/api",
     "format": "prettier --write ."
   },
   "devDependencies": {
