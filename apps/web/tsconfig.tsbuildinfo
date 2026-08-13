@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/crisispill.tsx","./src/components/header.tsx","./src/data/crisiscontacts.ts","./src/lib/theme.ts","./src/routes/crisis.tsx","./src/routes/landing.tsx"],"version":"5.9.3"}

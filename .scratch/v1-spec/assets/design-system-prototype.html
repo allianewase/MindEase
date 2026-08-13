@@ -1,0 +1,928 @@
+<title>MindEase Design System</title>
+<style>
+  /* ============================================================
+     PAGE CHROME TOKENS — follow the viewer's theme
+     ============================================================ */
+  :root {
+    --page-bg: #FAF9F7;
+    --page-surface: #FFFFFF;
+    --page-raised: #F3F1ED;
+    --page-border: #E6E2DC;
+    --page-border-strong: #CFC9C0;
+    --page-text: #1F1D1B;
+    --page-text-dim: #5E5952;
+    --page-text-mute: #767069;
+    --page-brand: #276661;
+    --page-brand-soft: #F0F7F6;
+    --page-warm: #B15828;
+    --page-crisis: #B03832;
+    --page-shadow: 0 1px 2px rgba(31, 29, 27, .05), 0 8px 24px -12px rgba(31, 29, 27, .12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page-bg: #101817;
+      --page-surface: #17211F;
+      --page-raised: #1E2A28;
+      --page-border: #2C3937;
+      --page-border-strong: #3D4C49;
+      --page-text: #F3F1ED;
+      --page-text-dim: #CFC9C0;
+      --page-text-mute: #A8A199;
+      --page-brand: #86BCB5;
+      --page-brand-soft: #143433;
+      --page-warm: #EBAC81;
+      --page-crisis: #EFA29D;
+      --page-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -12px rgba(0, 0, 0, .6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #101817;
+    --page-surface: #17211F;
+    --page-raised: #1E2A28;
+    --page-border: #2C3937;
+    --page-border-strong: #3D4C49;
+    --page-text: #F3F1ED;
+    --page-text-dim: #CFC9C0;
+    --page-text-mute: #A8A199;
+    --page-brand: #86BCB5;
+    --page-brand-soft: #143433;
+    --page-warm: #EBAC81;
+    --page-crisis: #EFA29D;
+    --page-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -12px rgba(0, 0, 0, .6);
+  }
+
+  :root {
+    --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--page-bg);
+    color: var(--page-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 20px 96px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    padding: 72px 0 40px;
+    border-bottom: 1px solid var(--page-border);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--page-text-mute);
+    font-weight: 600;
+    margin: 0;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 6vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    font-weight: 400;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .standfirst {
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--page-text-dim);
+    max-width: 62ch;
+    margin: 0;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    font-size: 13px;
+    color: var(--page-text-mute);
+    font-family: var(--font-mono);
+  }
+  .meta-row span {
+    border: 1px solid var(--page-border);
+    border-radius: 999px;
+    padding: 3px 11px;
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 0 0; }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.4vw, 34px);
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: -.015em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .section-note {
+    color: var(--page-text-dim);
+    max-width: 66ch;
+    margin: 0 0 28px;
+  }
+  h3 {
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--page-text-mute);
+    font-weight: 600;
+    margin: 32px 0 12px;
+  }
+  p { max-width: 68ch; }
+  code {
+    font-family: var(--font-mono);
+    font-size: .88em;
+    background: var(--page-raised);
+    border: 1px solid var(--page-border);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  .callout {
+    border-left: 3px solid var(--page-brand);
+    background: var(--page-brand-soft);
+    padding: 18px 22px;
+    border-radius: 0 8px 8px 0;
+    margin: 0 0 28px;
+  }
+  .callout p { margin: 0; max-width: 68ch; }
+  .callout p + p { margin-top: 10px; }
+
+  /* ---------- swatches ---------- */
+  .ramp {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+    gap: 2px;
+    margin-bottom: 22px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .chip {
+    padding: 14px 8px 10px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    line-height: 1.5;
+    min-height: 84px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .chip b { font-weight: 600; display: block; }
+  .chip i { font-style: normal; opacity: .75; }
+
+  /* ---------- tables ---------- */
+  .table-scroll { overflow-x: auto; margin-bottom: 12px; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+    min-width: 560px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 14px 9px 0;
+    border-bottom: 1px solid var(--page-border);
+    vertical-align: top;
+  }
+  th {
+    font-size: 11px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--page-text-mute);
+    font-weight: 600;
+    border-bottom-color: var(--page-border-strong);
+  }
+  td.num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  td.tok { font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; }
+  .pass { color: var(--page-brand); font-weight: 600; }
+
+  /* ============================================================
+     MOCKUP TOKENS — deliberately fixed, NOT theme-reactive.
+     Showing both product themes at once is the point.
+     ============================================================ */
+  .mock {
+    --m-radius: 14px;
+    font-family: var(--font-body);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .mock-light {
+    --m-bg: #FAF9F7;      --m-surface: #FFFFFF;   --m-raised: #F3F1ED;
+    --m-border: #E6E2DC;  --m-text: #1F1D1B;      --m-dim: #5E5952;
+    --m-mute: #767069;    --m-brand: #276661;     --m-brand-deep: #20524F;
+    --m-brand-soft: #F0F7F6; --m-brand-chip: #DAEBE8; --m-brand-chip-ink: #1A4240;
+    --m-warm-soft: #FAE7DA;  --m-warm-ink: #723921;
+    --m-crisis: #B03832;  --m-crisis-soft: #FBE3E1; --m-crisis-ink: #742724;
+    --m-on-brand: #FFFFFF;
+    background: var(--m-bg); border-color: #E6E2DC; color: var(--m-text);
+  }
+  .mock-dark {
+    --m-bg: #101817;      --m-surface: #17211F;   --m-raised: #1E2A28;
+    --m-border: #2C3937;  --m-text: #F3F1ED;      --m-dim: #CFC9C0;
+    --m-mute: #A8A199;    --m-brand: #86BCB5;     --m-brand-deep: #B5D7D2;
+    --m-brand-soft: #143433; --m-brand-chip: #143433; --m-brand-chip-ink: #B5D7D2;
+    --m-warm-soft: #2A211C;  --m-warm-ink: #EBAC81;
+    --m-crisis: #B03832;  --m-crisis-soft: #602422; --m-crisis-ink: #F7C9C6;
+    --m-on-brand: #0C2322;
+    background: var(--m-bg); border-color: #2C3937; color: var(--m-text);
+  }
+
+  .mock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+    margin-bottom: 10px;
+  }
+  .mock-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--page-text-mute);
+    margin: 0 0 8px;
+  }
+
+  /* app chrome inside mockups */
+  .m-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--m-surface);
+    border-bottom: 1px solid var(--m-border);
+  }
+  .m-logo {
+    font-family: var(--font-display);
+    font-size: 19px;
+    letter-spacing: -.01em;
+    color: var(--m-brand);
+  }
+  .m-crisis-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--m-crisis);
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 7px 14px 7px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0,0,0,.18);
+  }
+  .m-crisis-pill svg { flex: none; }
+
+  .m-body { padding: 18px 16px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .m-greet { font-family: var(--font-display); font-size: 24px; line-height: 1.15; margin: 0; }
+  .m-sub { color: var(--m-dim); margin: -6px 0 0; font-size: 13.5px; }
+
+  .m-card {
+    background: var(--m-surface);
+    border: 1px solid var(--m-border);
+    border-radius: var(--m-radius);
+    padding: 16px;
+  }
+  .m-card-hi {
+    background: var(--m-brand-soft);
+    border-color: var(--m-brand-chip);
+  }
+  .m-kicker {
+    font-size: 11px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--m-mute);
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+  .m-when { font-size: 17px; font-weight: 600; margin: 0 0 2px; }
+  .m-who { color: var(--m-dim); font-size: 13.5px; margin: 0 0 12px; }
+
+  .m-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--m-brand);
+    color: var(--m-on-brand);
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 14.5px;
+    font-weight: 600;
+    font-family: inherit;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .m-btn-ghost {
+    background: transparent;
+    color: var(--m-brand);
+    border: 1px solid var(--m-border);
+  }
+  .m-btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .m-chip {
+    display: inline-block;
+    background: var(--m-brand-chip);
+    color: var(--m-brand-chip-ink);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .m-chip-urgent {
+    background: var(--m-crisis-soft);
+    color: var(--m-crisis-ink);
+  }
+  .m-chip-warm {
+    background: var(--m-warm-soft);
+    color: var(--m-warm-ink);
+  }
+
+  .m-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--m-border);
+  }
+  .m-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .m-time {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    color: var(--m-dim);
+    width: 52px;
+    flex: none;
+  }
+  .m-name { font-weight: 600; font-size: 14.5px; margin: 0; }
+  .m-topic { color: var(--m-mute); font-size: 12.5px; margin: 0; }
+  .m-stripe {
+    width: 3px;
+    align-self: stretch;
+    border-radius: 999px;
+    background: var(--m-crisis);
+    flex: none;
+  }
+  .m-encourage {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--m-warm-soft);
+    color: var(--m-warm-ink);
+    border-radius: var(--m-radius);
+    padding: 13px 15px;
+    font-size: 13.5px;
+  }
+
+  .m-slots { display: flex; gap: 8px; flex-wrap: wrap; }
+  .m-slot {
+    border: 1px solid var(--m-border);
+    background: var(--m-surface);
+    color: var(--m-text);
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 13.5px;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .m-slot-on {
+    background: var(--m-brand);
+    color: var(--m-on-brand);
+    border-color: var(--m-brand);
+    font-weight: 600;
+  }
+  .m-slot-off { opacity: .38; text-decoration: line-through; }
+
+  /* ---------- decision block ---------- */
+  .decision {
+    border: 1px solid var(--page-border-strong);
+    border-radius: 12px;
+    padding: 22px 24px;
+    background: var(--page-surface);
+    box-shadow: var(--page-shadow);
+    margin-bottom: 16px;
+  }
+  .decision h4 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 21px;
+  }
+  .decision p { margin: 0 0 10px; }
+  .decision p:last-child { margin-bottom: 0; }
+  .rec {
+    color: var(--page-brand);
+    font-weight: 600;
+  }
+
+  ul { max-width: 68ch; padding-left: 20px; }
+  li { margin-bottom: 7px; }
+
+  pre {
+    background: var(--page-raised);
+    border: 1px solid var(--page-border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+  pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--page-border);
+    color: var(--page-text-mute);
+    font-size: 13.5px;
+  }
+  a { color: var(--page-brand); }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--page-brand);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Wayfinder ticket 03 · prototype</p>
+    <h1>MindEase Design System</h1>
+    <p class="standfirst">A calm blue-green foundation, a warm accent reserved for encouragement, and exactly one red in the entire product — spent on the crisis path. Every pair below was checked against WCAG AA rather than assumed.</p>
+    <div class="meta-row">
+      <span>26/26 contrast pairs pass</span>
+      <span>light + dark designed together</span>
+      <span>Tailwind + CSS custom properties</span>
+      <span>throwaway — react to it, don't merge it</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>The one decision that shapes everything else</h2>
+    <p class="section-note">Where the red goes.</p>
+
+    <div class="callout">
+      <p><strong>Crisis red is the only red in MindEase.</strong> Not the primary button, not the error state, not a validation message, not a delete action. One hue, one meaning.</p>
+      <p>This costs something — form errors have to carry their weight through an icon, a border and plain wording instead of leaning on colour, and destructive actions look tamer than they conventionally do. What it buys is that the crisis affordance is the single reddest thing on any screen, which makes it findable by peripheral vision in well under two seconds, by someone who is not reading carefully. That is the exact condition it needs to work in.</p>
+    </div>
+
+    <p>The primary action colour is therefore the brand teal, not the warm accent. <strong>Book a session</strong> reads calm and trustworthy; it is not competing for attention with <strong>Need help now</strong>. The warm apricot is demoted to a genuinely narrow job: encouragement, highlights, and the moments where the interface should feel human rather than institutional. It never appears on a control that performs an action.</p>
+
+    <h3>How the crisis affordance behaves</h3>
+    <ul>
+      <li><strong>Same place, every screen.</strong> Top-right of the header, logged in or out. It is a plain <code>&lt;a href="/crisis"&gt;</code> — it works if JavaScript fails, if the session expired, and if the backend is asleep on Render's free tier.</li>
+      <li><strong>A pill, not a banner.</strong> Small enough not to become wallpaper users stop seeing, distinct enough in hue and shape that nothing else on screen resembles it.</li>
+      <li><strong>Never the largest element.</strong> A full-width red bar on every screen would tell every student that the app expects them to be in crisis. The pill is present without being a prediction about them.</li>
+      <li><strong>Tiered, not binary.</strong> The pill is solid <code>crisis-600</code>. A student-flagged urgent booking on the counsellor dashboard uses the same hue at low intensity — a tinted chip and a 3px stripe. Same family, correctly different volume.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Both themes, both screens</h2>
+    <p class="section-note">Student home and counsellor dashboard. These four panels are fixed-theme on purpose — seeing light and dark next to each other is how you catch a palette that only works in one of them.</p>
+
+    <p class="mock-label">Student home — light</p>
+    <div class="mock-grid">
+      <div class="mock mock-light">
+        <div class="m-top">
+          <span class="m-logo">MindEase</span>
+          <span class="m-crisis-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9.5"/></svg>
+            Need help now
+          </span>
+        </div>
+        <div class="m-body">
+          <h3 class="m-greet" style="color:var(--m-text)">Good evening, Alliane</h3>
+          <p class="m-sub">You have one session coming up.</p>
+
+          <div class="m-card m-card-hi">
+            <p class="m-kicker">Next session</p>
+            <p class="m-when">Thursday 14 Aug · 10:00</p>
+            <p class="m-who">Dr. Uwase Mukamana · in person, Room C2</p>
+            <span class="m-chip">Academic stress</span>
+          </div>
+
+          <div class="m-btn-row">
+            <button class="m-btn">Book a session</button>
+            <button class="m-btn m-btn-ghost">My sessions</button>
+          </div>
+
+          <div class="m-encourage">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            <span>Booking a session is a step most people put off. You didn't.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mock mock-dark">
+        <div class="m-top">
+          <span class="m-logo">MindEase</span>
+          <span class="m-crisis-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9.5"/></svg>
+            Need help now
+          </span>
+        </div>
+        <div class="m-body">
+          <h3 class="m-greet" style="color:var(--m-text)">Good evening, Alliane</h3>
+          <p class="m-sub">You have one session coming up.</p>
+
+          <div class="m-card m-card-hi">
+            <p class="m-kicker">Next session</p>
+            <p class="m-when">Thursday 14 Aug · 10:00</p>
+            <p class="m-who">Dr. Uwase Mukamana · in person, Room C2</p>
+            <span class="m-chip">Academic stress</span>
+          </div>
+
+          <div class="m-btn-row">
+            <button class="m-btn">Book a session</button>
+            <button class="m-btn m-btn-ghost">My sessions</button>
+          </div>
+
+          <div class="m-encourage">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            <span>Booking a session is a step most people put off. You didn't.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="mock-label" style="margin-top:26px">Counsellor dashboard — the urgent flag in context</p>
+    <div class="mock-grid">
+      <div class="mock mock-light">
+        <div class="m-top">
+          <span class="m-logo">MindEase</span>
+          <span class="m-chip" style="background:var(--m-raised);color:var(--m-dim)">Counsellor</span>
+        </div>
+        <div class="m-body">
+          <h3 class="m-greet" style="color:var(--m-text)">Today · Wed 13 Aug</h3>
+          <p class="m-sub">4 sessions · 1 flagged urgent</p>
+
+          <div class="m-card">
+            <div class="m-row">
+              <span class="m-stripe"></span>
+              <span class="m-time">09:00</span>
+              <div style="flex:1">
+                <p class="m-name">Jean-Paul Habimana</p>
+                <p class="m-topic">Anxiety · video</p>
+              </div>
+              <span class="m-chip m-chip-urgent">Urgent</span>
+            </div>
+            <div class="m-row">
+              <span class="m-time">10:00</span>
+              <div style="flex:1">
+                <p class="m-name">Alliane Umutoniwase</p>
+                <p class="m-topic">Academic stress · Room C2</p>
+              </div>
+            </div>
+            <div class="m-row">
+              <span class="m-time">13:30</span>
+              <div style="flex:1">
+                <p class="m-name">Grace Ingabire</p>
+                <p class="m-topic">Financial · phone</p>
+              </div>
+            </div>
+            <div class="m-row">
+              <span class="m-time">15:00</span>
+              <div style="flex:1">
+                <p class="m-name">Eric Nsengimana</p>
+                <p class="m-topic">Relationships · Room C2</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="m-kicker" style="margin:4px 0 -4px">Your availability · Thursday</p>
+          <div class="m-slots">
+            <span class="m-slot m-slot-on">09:00</span>
+            <span class="m-slot m-slot-off">10:00</span>
+            <span class="m-slot">11:00</span>
+            <span class="m-slot">14:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mock mock-dark">
+        <div class="m-top">
+          <span class="m-logo">MindEase</span>
+          <span class="m-chip" style="background:var(--m-raised);color:var(--m-dim)">Counsellor</span>
+        </div>
+        <div class="m-body">
+          <h3 class="m-greet" style="color:var(--m-text)">Today · Wed 13 Aug</h3>
+          <p class="m-sub">4 sessions · 1 flagged urgent</p>
+
+          <div class="m-card">
+            <div class="m-row">
+              <span class="m-stripe"></span>
+              <span class="m-time">09:00</span>
+              <div style="flex:1">
+                <p class="m-name">Jean-Paul Habimana</p>
+                <p class="m-topic">Anxiety · video</p>
+              </div>
+              <span class="m-chip m-chip-urgent">Urgent</span>
+            </div>
+            <div class="m-row">
+              <span class="m-time">10:00</span>
+              <div style="flex:1">
+                <p class="m-name">Alliane Umutoniwase</p>
+                <p class="m-topic">Academic stress · Room C2</p>
+              </div>
+            </div>
+            <div class="m-row">
+              <span class="m-time">13:30</span>
+              <div style="flex:1">
+                <p class="m-name">Grace Ingabire</p>
+                <p class="m-topic">Financial · phone</p>
+              </div>
+            </div>
+            <div class="m-row">
+              <span class="m-time">15:00</span>
+              <div style="flex:1">
+                <p class="m-name">Eric Nsengimana</p>
+                <p class="m-topic">Relationships · Room C2</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="m-kicker" style="margin:4px 0 -4px">Your availability · Thursday</p>
+          <div class="m-slots">
+            <span class="m-slot m-slot-on">09:00</span>
+            <span class="m-slot m-slot-off">10:00</span>
+            <span class="m-slot">11:00</span>
+            <span class="m-slot">14:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Layer 1 — primitives</h2>
+    <p class="section-note">Raw values. Never referenced directly by a component.</p>
+
+    <h3>Teal — brand, primary actions, focus</h3>
+    <div class="ramp">
+      <div class="chip" style="background:#F0F7F6;color:#143433"><b>50</b><i>#F0F7F6</i></div>
+      <div class="chip" style="background:#DAEBE8;color:#143433"><b>100</b><i>#DAEBE8</i></div>
+      <div class="chip" style="background:#B5D7D2;color:#143433"><b>200</b><i>#B5D7D2</i></div>
+      <div class="chip" style="background:#86BCB5;color:#0C2322"><b>300</b><i>#86BCB5</i></div>
+      <div class="chip" style="background:#559C95;color:#0C2322"><b>400</b><i>#559C95</i></div>
+      <div class="chip" style="background:#35807A;color:#FFFFFF"><b>500</b><i>#35807A</i></div>
+      <div class="chip" style="background:#276661;color:#FFFFFF"><b>600</b><i>#276661</i></div>
+      <div class="chip" style="background:#20524F;color:#FFFFFF"><b>700</b><i>#20524F</i></div>
+      <div class="chip" style="background:#1A4240;color:#FFFFFF"><b>800</b><i>#1A4240</i></div>
+      <div class="chip" style="background:#143433;color:#DAEBE8"><b>900</b><i>#143433</i></div>
+      <div class="chip" style="background:#0C2322;color:#B5D7D2"><b>950</b><i>#0C2322</i></div>
+    </div>
+
+    <h3>Apricot — encouragement only, never a control</h3>
+    <div class="ramp">
+      <div class="chip" style="background:#FDF5F0;color:#5E301E"><b>50</b><i>#FDF5F0</i></div>
+      <div class="chip" style="background:#FAE7DA;color:#5E301E"><b>100</b><i>#FAE7DA</i></div>
+      <div class="chip" style="background:#F4CDB2;color:#5E301E"><b>200</b><i>#F4CDB2</i></div>
+      <div class="chip" style="background:#EBAC81;color:#5E301E"><b>300</b><i>#EBAC81</i></div>
+      <div class="chip" style="background:#E08B54;color:#5E301E"><b>400</b><i>#E08B54</i></div>
+      <div class="chip" style="background:#CF6F35;color:#FFFFFF"><b>500</b><i>#CF6F35</i></div>
+      <div class="chip" style="background:#B15828;color:#FFFFFF"><b>600</b><i>#B15828</i></div>
+      <div class="chip" style="background:#8E4522;color:#FFFFFF"><b>700</b><i>#8E4522</i></div>
+      <div class="chip" style="background:#723921;color:#FAE7DA"><b>800</b><i>#723921</i></div>
+      <div class="chip" style="background:#5E301E;color:#F4CDB2"><b>900</b><i>#5E301E</i></div>
+    </div>
+
+    <h3>Crisis — the only red in the product</h3>
+    <div class="ramp">
+      <div class="chip" style="background:#FDF3F2;color:#602422"><b>50</b><i>#FDF3F2</i></div>
+      <div class="chip" style="background:#FBE3E1;color:#602422"><b>100</b><i>#FBE3E1</i></div>
+      <div class="chip" style="background:#F7C9C6;color:#602422"><b>200</b><i>#F7C9C6</i></div>
+      <div class="chip" style="background:#EFA29D;color:#602422"><b>300</b><i>#EFA29D</i></div>
+      <div class="chip" style="background:#E2726B;color:#602422"><b>400</b><i>#E2726B</i></div>
+      <div class="chip" style="background:#CE4B44;color:#FFFFFF"><b>500</b><i>#CE4B44</i></div>
+      <div class="chip" style="background:#B03832;color:#FFFFFF"><b>600</b><i>#B03832</i></div>
+      <div class="chip" style="background:#8F2C28;color:#FFFFFF"><b>700</b><i>#8F2C28</i></div>
+      <div class="chip" style="background:#742724;color:#FBE3E1"><b>800</b><i>#742724</i></div>
+      <div class="chip" style="background:#602422;color:#F7C9C6"><b>900</b><i>#602422</i></div>
+    </div>
+
+    <h3>Ink — warm-tinted neutrals</h3>
+    <p style="margin-top:-4px;font-size:14px;color:var(--page-text-dim)">Biased slightly warm rather than pure grey. A neutral grey reads clinical, which is the exact register this product is trying to avoid.</p>
+    <div class="ramp">
+      <div class="chip" style="background:#FAF9F7;color:#1F1D1B"><b>50</b><i>#FAF9F7</i></div>
+      <div class="chip" style="background:#F3F1ED;color:#1F1D1B"><b>100</b><i>#F3F1ED</i></div>
+      <div class="chip" style="background:#E6E2DC;color:#1F1D1B"><b>200</b><i>#E6E2DC</i></div>
+      <div class="chip" style="background:#CFC9C0;color:#1F1D1B"><b>300</b><i>#CFC9C0</i></div>
+      <div class="chip" style="background:#A8A199;color:#1F1D1B"><b>400</b><i>#A8A199</i></div>
+      <div class="chip" style="background:#767069;color:#FFFFFF"><b>500</b><i>#767069</i></div>
+      <div class="chip" style="background:#5E5952;color:#FFFFFF"><b>600</b><i>#5E5952</i></div>
+      <div class="chip" style="background:#46423D;color:#FFFFFF"><b>700</b><i>#46423D</i></div>
+      <div class="chip" style="background:#302D2A;color:#F3F1ED"><b>800</b><i>#302D2A</i></div>
+      <div class="chip" style="background:#1F1D1B;color:#F3F1ED"><b>900</b><i>#1F1D1B</i></div>
+      <div class="chip" style="background:#141312;color:#CFC9C0"><b>950</b><i>#141312</i></div>
+    </div>
+
+    <h3>Night — dark-mode grounds</h3>
+    <p style="margin-top:-4px;font-size:14px;color:var(--page-text-dim)">Very dark desaturated teal, not black and not neutral charcoal. Dark mode is a re-tone, not an inversion.</p>
+    <div class="ramp">
+      <div class="chip" style="background:#101817;color:#F3F1ED"><b>bg</b><i>#101817</i></div>
+      <div class="chip" style="background:#17211F;color:#F3F1ED"><b>surface</b><i>#17211F</i></div>
+      <div class="chip" style="background:#1E2A28;color:#F3F1ED"><b>raised</b><i>#1E2A28</i></div>
+      <div class="chip" style="background:#2C3937;color:#F3F1ED"><b>border</b><i>#2C3937</i></div>
+      <div class="chip" style="background:#3D4C49;color:#F3F1ED"><b>border-hi</b><i>#3D4C49</i></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Layer 2 — semantic tokens</h2>
+    <p class="section-note">What components actually reference. Dark values are re-toned, not inverted.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td class="tok">--bg</td><td class="tok">ink-50</td><td class="tok">night-bg</td><td>Page ground</td></tr>
+          <tr><td class="tok">--surface</td><td class="tok">white</td><td class="tok">night-surface</td><td>Cards, header, inputs</td></tr>
+          <tr><td class="tok">--surface-raised</td><td class="tok">ink-100</td><td class="tok">night-raised</td><td>Hover, secondary fills</td></tr>
+          <tr><td class="tok">--border</td><td class="tok">ink-200</td><td class="tok">night-border</td><td>Dividers, card edges</td></tr>
+          <tr><td class="tok">--text</td><td class="tok">ink-900</td><td class="tok">ink-100</td><td>Body copy</td></tr>
+          <tr><td class="tok">--text-dim</td><td class="tok">ink-600</td><td class="tok">ink-300</td><td>Supporting copy</td></tr>
+          <tr><td class="tok">--text-mute</td><td class="tok">ink-500</td><td class="tok">ink-400</td><td>Labels, metadata</td></tr>
+          <tr><td class="tok">--accent</td><td class="tok">teal-600</td><td class="tok">teal-300</td><td>Primary action, links, focus</td></tr>
+          <tr><td class="tok">--accent-hover</td><td class="tok">teal-700</td><td class="tok">teal-200</td><td>Primary hover / press</td></tr>
+          <tr><td class="tok">--on-accent</td><td class="tok">white</td><td class="tok">teal-950</td><td>Label on primary</td></tr>
+          <tr><td class="tok">--accent-soft</td><td class="tok">teal-50</td><td class="tok">teal-900</td><td>Highlighted card ground</td></tr>
+          <tr><td class="tok">--warm</td><td class="tok">warm-800</td><td class="tok">warm-300</td><td>Encouragement text</td></tr>
+          <tr><td class="tok">--warm-soft</td><td class="tok">warm-100</td><td class="tok">#2A211C</td><td>Encouragement ground</td></tr>
+          <tr><td class="tok">--crisis</td><td class="tok">crisis-600</td><td class="tok">crisis-600</td><td>Crisis pill, urgent stripe</td></tr>
+          <tr><td class="tok">--crisis-soft</td><td class="tok">crisis-100</td><td class="tok">crisis-900</td><td>Urgent badge ground</td></tr>
+          <tr><td class="tok">--crisis-ink</td><td class="tok">crisis-800</td><td class="tok">crisis-200</td><td>Urgent badge label</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:14px;color:var(--page-text-dim)"><code>--crisis</code> is the one token that does not change between themes. The pill must look identical in both, because it is the one element a user might have to find while their attention is elsewhere.</p>
+  </section>
+
+  <section>
+    <h2>Verified contrast</h2>
+    <p class="section-note">Computed with the WCAG 2.1 relative-luminance formula, not eyeballed. <code>ink-500</code> originally sat at 4.43 against white — under AA — and was darkened from <code>#7D7770</code> to <code>#767069</code> rather than left as a rounding-error pass.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Pair</th><th>Light</th><th>Dark</th><th>Needs</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Body text on ground</td><td class="num">15.97</td><td class="num">15.98</td><td class="num">4.5</td><td class="pass">AA</td></tr>
+          <tr><td>Body text on surface</td><td class="num">16.80</td><td class="num">14.61</td><td class="num">4.5</td><td class="pass">AA</td></tr>
+          <tr><td>Supporting copy</td><td class="num">6.59</td><td class="num">10.02</td><td class="num">4.5</td><td class="pass">AA</td></tr>
+          <tr><td>Muted labels</td><td class="num">4.51</td><td class="num">6.46</td><td class="num">4.5 / 3.0</td><td class="pass">AA</td></tr>
+          <tr><td>Link / brand text</td><td class="num">6.65</td><td class="num">7.75</td><td class="num">4.5</td><td class="pass">AA</td></tr>
+          <tr><td>Primary button label</td><td class="num">6.65</td><td class="num">7.72</td><td class="num">4.5</td><td class="pass">AA</td></tr>
+          <tr><td>Crisis pill label</td><td class="num">6.07</td><td class="num">6.07</td><td class="num">4.5</td><td class="pass">AA</td></tr>
+          <tr><td>Urgent badge</td><td class="num">8.35</td><td class="num">7.97</td><td class="num">4.5</td><td class="pass">AA</td></tr>
+          <tr><td>Topic chip</td><td class="num">8.98</td><td class="num">8.68</td><td class="num">4.5</td><td class="pass">AA</td></tr>
+          <tr><td>Encouragement text</td><td class="num">7.54</td><td class="num">8.44</td><td class="num">4.5</td><td class="pass">AA</td></tr>
+          <tr><td>Focus ring on ground</td><td class="num">6.32</td><td class="num">7.75</td><td class="num">3.0</td><td class="pass">AA</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Type</h2>
+    <p class="section-note">Two roles, both from system stacks — no webfont, no network request, no flash of invisible text.</p>
+
+    <div class="callout">
+      <p><strong>This is a deliberate trade and the one most worth arguing with.</strong> NFR1 promises a 3-second load on 3G, and a webfont is typically 30–80KB in the critical path plus a DNS lookup and a connection to a third party. A system stack costs nothing and paints on the first frame.</p>
+      <p>What it costs is brand distinctiveness: MindEase will look like the operating system it runs on rather than like itself. For a product whose job is to feel safe and familiar to someone in distress, that may be the right trade — but it is a trade, and it can be reversed in an afternoon later.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Role</th><th>Stack</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td>Display</td><td class="tok">Iowan Old Style, Palatino Linotype, Georgia, serif</td><td>Greetings, page titles, the wordmark</td></tr>
+          <tr><td>Body</td><td class="tok">system-ui / -apple-system / Segoe UI / Roboto</td><td>Everything else</td></tr>
+          <tr><td>Numeric</td><td class="tok">ui-monospace, SF Mono, Consolas</td><td>Times and slots, with tabular figures</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The humanist serif is doing real work: it is the thing keeping the interface from reading as a hospital intake form. It appears only in headings and the wordmark — a serif body face at 14px on a phone would undo the point.</p>
+
+    <h3>Scale</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Step</th><th>Size / line-height</th><th>Weight</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="tok">display</td><td class="num">32 / 1.15</td><td class="num">400</td><td>Greeting, page title (serif)</td></tr>
+          <tr><td class="tok">title</td><td class="num">24 / 1.2</td><td class="num">400</td><td>Section heading (serif)</td></tr>
+          <tr><td class="tok">heading</td><td class="num">18 / 1.35</td><td class="num">600</td><td>Card heading (sans)</td></tr>
+          <tr><td class="tok">body</td><td class="num">16 / 1.6</td><td class="num">400</td><td>Default — never below 16 on mobile</td></tr>
+          <tr><td class="tok">small</td><td class="num">14 / 1.5</td><td class="num">400</td><td>Supporting copy</td></tr>
+          <tr><td class="tok">label</td><td class="num">12 / 1.4</td><td class="num">600</td><td>Uppercase, 0.09em tracking</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Space, radius, elevation</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Scale</th><th>Values</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Spacing</td><td class="tok">4 · 8 · 12 · 16 · 24 · 32 · 48 · 64</td><td>4px base, Tailwind's default — nothing off-scale</td></tr>
+          <tr><td>Radius</td><td class="tok">6 · 10 · 14 · 999</td><td>Controls 10, cards 14, pills 999</td></tr>
+          <tr><td>Elevation</td><td class="tok">flat · raised · overlay</td><td>Three steps only; dark mode leans on surface lightness, not shadow</td></tr>
+          <tr><td>Touch target</td><td class="tok">44px minimum</td><td>Every button, slot and nav item, no exceptions</td></tr>
+          <tr><td>Focus ring</td><td class="tok">2px accent, 2px offset</td><td>Never removed, both themes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Corners are rounded but not pill-soft. Fully rounded cards read consumer-playful, which undercuts the seriousness the crisis path needs; sharp corners read institutional. 14px sits where the interface feels gentle without feeling like a toy.</p>
+  </section>
+
+  <section>
+    <h2>Wiring it to Tailwind</h2>
+    <p class="section-note">Custom properties carry the theme; Tailwind reads them. The dark-mode toggle stays one class on <code>&lt;html&gt;</code>, which is FR7.3 done for close to free.</p>
+    <pre><code>/* index.css */
+:root {
+  --bg: #FAF9F7;  --surface: #FFFFFF;  --border: #E6E2DC;
+  --text: #1F1D1B; --text-dim: #5E5952; --text-mute: #767069;
+  --accent: #276661; --accent-hover: #20524F; --on-accent: #FFFFFF;
+  --accent-soft: #F0F7F6;
+  --warm: #723921; --warm-soft: #FAE7DA;
+  --crisis: #B03832; --crisis-soft: #FBE3E1; --crisis-ink: #742724;
+}
+.dark {
+  --bg: #101817;  --surface: #17211F;  --border: #2C3937;
+  --text: #F3F1ED; --text-dim: #CFC9C0; --text-mute: #A8A199;
+  --accent: #86BCB5; --accent-hover: #B5D7D2; --on-accent: #0C2322;
+  --accent-soft: #143433;
+  --warm: #EBAC81; --warm-soft: #2A211C;
+  --crisis: #B03832; --crisis-soft: #602422; --crisis-ink: #F7C9C6;
+}
+
+/* tailwind.config.js */
+export default {
+  darkMode: 'class',
+  theme: { extend: { colors: {
+    bg: 'var(--bg)', surface: 'var(--surface)', border: 'var(--border)',
+    text: 'var(--text)', accent: 'var(--accent)', crisis: 'var(--crisis)',
+  }}}
+}</code></pre>
+    <p>Persist the choice in <code>localStorage</code> and apply it in a tiny inline script before first paint, otherwise a dark-mode user gets a white flash on every load — which, at 2am, is the whole reason dark mode was an accessibility requirement rather than a preference.</p>
+  </section>
+
+  <section>
+    <h2>Three things to decide</h2>
+    <p class="section-note">The ticket stays open until these are yours, not mine.</p>
+
+    <div class="decision">
+      <h4>1. How far to lean warm</h4>
+      <p>What's built above is the middle setting — teal foundation, apricot confined to encouragement. <strong>Warmer</strong> would put apricot on secondary buttons and card accents, making the app feel friendlier and slightly less serious. <strong>Cooler</strong> would drop apricot to illustrations only, making it read closer to a clinic.</p>
+      <p class="rec">My recommendation: keep it where it is. Look at the mockups first — this is the decision the prototype exists to settle by eye.</p>
+    </div>
+
+    <div class="decision">
+      <h4>2. Serif headings, or sans throughout</h4>
+      <p>The serif is the single most opinionated call here. It makes MindEase feel human and un-clinical, and it risks reading academic — the register of a university document rather than a student's app.</p>
+      <p class="rec">My recommendation: keep the serif. If it reads wrong to you in the mockups, the fallback is a sans display at 600 weight, and nothing else changes.</p>
+    </div>
+
+    <div class="decision">
+      <h4>3. System fonts, or a webfont</h4>
+      <p>System stacks paint instantly and cost nothing on 3G; a webfont gives MindEase its own face at the cost of bytes in the critical path.</p>
+      <p class="rec">My recommendation: system fonts for v1, revisit after deployment when you can measure the real load time rather than estimate it.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Prototype for wayfinder ticket 03 · MindEase v1 · charted 13 August 2026. Throwaway artifact — linked from the ticket, not merged into the product. Contrast verified with the WCAG 2.1 relative-luminance formula across 26 foreground/background pairs in both themes.</p>
+  </footer>
+
+</div>

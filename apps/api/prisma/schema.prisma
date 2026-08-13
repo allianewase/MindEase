@@ -1,0 +1,137 @@
+// MindEase v1 schema.
+// Decisions and reasoning: .scratch/v1-spec/issues/01-domain-model-and-availability.md
+// Domain vocabulary: CONTEXT.md
+//
+// Deliberate absences: no SessionNote, no free-text field a student can write
+// into, no student-to-counselor assignment table. Each is a decision, not an
+// oversight. See CONTEXT.md before adding any of them.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  STUDENT
+  COUNSELOR
+  ADMIN
+}
+
+enum SlotStatus {
+  OPEN
+  BOOKED
+}
+
+enum BookingStatus {
+  BOOKED
+  CANCELLED
+  COMPLETED
+}
+
+enum SessionMode {
+  IN_PERSON
+  VIDEO
+  PHONE
+}
+
+enum Topic {
+  ACADEMIC_STRESS
+  ANXIETY
+  LOW_MOOD
+  RELATIONSHIPS
+  FINANCIAL
+  ADJUSTING_TO_UNIVERSITY
+  OTHER
+}
+
+model User {
+  id                 String   @id @default(cuid())
+  email              String   @unique
+  passwordHash       String
+  fullName           String
+  role               Role     @default(STUDENT)
+  mustChangePassword Boolean  @default(false)
+  createdAt          DateTime @default(now())
+
+  counselorProfile CounselorProfile?
+  bookings         Booking[]         @relation("StudentBookings")
+  cancellations    Booking[]         @relation("CancelledBy")
+}
+
+model CounselorProfile {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  bio         String
+  photoUrl    String?
+  /// Comma-separated in v1; a join table is a v2 problem.
+  specialisms String
+
+  /// Null until an admin verifies credentials. An unverified counselor
+  /// cannot publish slots — this is SRS 5.5 expressed in code.
+  verifiedAt DateTime?
+
+  defaultMode     SessionMode @default(IN_PERSON)
+  defaultLocation String?
+
+  slots Slot[]
+}
+
+model Slot {
+  id          String           @id @default(cuid())
+  counselorId String
+  counselor   CounselorProfile @relation(fields: [counselorId], references: [id], onDelete: Cascade)
+
+  /// UTC instant. Duration is the global 45-minute constant in @mindease/shared.
+  startsAt DateTime
+  status   SlotStatus @default(OPEN)
+
+  createdAt DateTime @default(now())
+
+  bookings Booking[]
+
+  /// A counselor cannot list the same time twice.
+  @@unique([counselorId, startsAt])
+  @@index([counselorId, startsAt])
+}
+
+model Booking {
+  id     String @id @default(cuid())
+  slotId String
+  slot   Slot   @relation(fields: [slotId], references: [id], onDelete: Cascade)
+
+  /// Nullable, and NOT unique on slotId.
+  ///
+  /// A unique constraint on slotId is the obvious way to make instant booking
+  /// race-safe, and it is wrong: cancelling returns the slot to OPEN, so a
+  /// second booking legitimately references the same slot. Races are handled by
+  /// a conditional UPDATE on Slot.status inside a transaction instead.
+  ///
+  /// Null once the student deletes their account — past bookings are anonymised
+  /// rather than deleted, so the counselor's history keeps its shape.
+  studentId      String?
+  student        User?   @relation("StudentBookings", fields: [studentId], references: [id], onDelete: SetNull)
+  studentDeleted Boolean @default(false)
+
+  topic          Topic
+  isUrgent       Boolean       @default(false)
+  mode           SessionMode
+  locationOrLink String?
+  status         BookingStatus @default(BOOKED)
+
+  cancelledById      String?
+  cancelledBy        User?     @relation("CancelledBy", fields: [cancelledById], references: [id], onDelete: SetNull)
+  cancellationReason String?
+  cancelledAt        DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([studentId, status])
+  @@index([slotId])
+}

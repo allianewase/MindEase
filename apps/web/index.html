@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="MindEase — book a session with an ALU counsellor. Not an emergency service."
+    />
+    <title>MindEase</title>
+    <script>
+      // Applied before first paint. Without this, a dark-mode user gets a white
+      // flash on every load — which, at 2am, is the reason dark mode is an
+      // accessibility requirement here rather than a preference.
+      (function () {
+        try {
+          var saved = localStorage.getItem('mindease-theme');
+          var dark =
+            saved === 'dark' ||
+            (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {
+          /* localStorage unavailable — light theme is a safe default */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

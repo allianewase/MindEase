@@ -1,0 +1,32 @@
+{
+  "name": "mindease",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mental health support for ALU students — book a session with a counselor.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w @mindease/shared",
+    "dev": "npm run build:shared && concurrently -n api,web -c cyan,magenta \"npm run dev -w @mindease/api\" \"npm run dev -w @mindease/web\"",
+    "build": "npm run build:shared && npm run build -w @mindease/api && npm run build -w @mindease/web",
+    "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present",
+    "db:generate": "prisma generate --schema apps/api/prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema apps/api/prisma/schema.prisma",
+    "db:deploy": "prisma migrate deploy --schema apps/api/prisma/schema.prisma",
+    "db:seed": "tsx apps/api/prisma/seed.ts",
+    "db:studio": "prisma studio --schema apps/api/prisma/schema.prisma",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "prettier": "^3.4.2",
+    "prisma": "^6.2.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

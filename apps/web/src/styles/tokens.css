@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+/* Dark mode is a class on <html>, applied before first paint by the inline
+   script in index.html. See ticket 03. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Semantic tokens. Every pair below was verified against WCAG AA with
+   scripts/contrast.py — 26/26 pass in both themes. Re-run it if you change one.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --surface-raised: #f3f1ed;
+  --border: #e6e2dc;
+  --border-strong: #cfc9c0;
+
+  --text: #1f1d1b;
+  --text-dim: #5e5952;
+  --text-mute: #767069;
+
+  --accent: #276661;
+  --accent-hover: #20524f;
+  --accent-soft: #f0f7f6;
+  --accent-chip: #daebe8;
+  --accent-chip-ink: #1a4240;
+  --on-accent: #ffffff;
+
+  /* Encouragement only. Never on a control — see ticket 03. */
+  --warm: #723921;
+  --warm-soft: #fae7da;
+
+  /* The only red in the product. Identical in both themes, because this is the
+     one element someone may need to find while their attention is elsewhere. */
+  --crisis: #b03832;
+  --crisis-soft: #fbe3e1;
+  --crisis-ink: #742724;
+  --on-crisis: #ffffff;
+}
+
+.dark {
+  --bg: #101817;
+  --surface: #17211f;
+  --surface-raised: #1e2a28;
+  --border: #2c3937;
+  --border-strong: #3d4c49;
+
+  --text: #f3f1ed;
+  --text-dim: #cfc9c0;
+  --text-mute: #a8a199;
+
+  --accent: #86bcb5;
+  --accent-hover: #b5d7d2;
+  --accent-soft: #143433;
+  --accent-chip: #143433;
+  --accent-chip-ink: #b5d7d2;
+  --on-accent: #0c2322;
+
+  --warm: #ebac81;
+  --warm-soft: #2a211c;
+
+  --crisis: #b03832;
+  --crisis-soft: #602422;
+  --crisis-ink: #f7c9c6;
+  --on-crisis: #ffffff;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+
+  --color-ink: var(--text);
+  --color-dim: var(--text-dim);
+  --color-mute: var(--text-mute);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-chip: var(--accent-chip);
+  --color-accent-chip-ink: var(--accent-chip-ink);
+  --color-on-accent: var(--on-accent);
+
+  --color-warm: var(--warm);
+  --color-warm-soft: var(--warm-soft);
+
+  --color-crisis: var(--crisis);
+  --color-crisis-soft: var(--crisis-soft);
+  --color-crisis-ink: var(--crisis-ink);
+  --color-on-crisis: var(--on-crisis);
+
+  /* System stacks: no webfont in the critical path. NFR1 promises a 3-second
+     load on 3G. Revisit after deployment, when it can be measured. */
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino,
+    Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  --radius-control: 10px;
+  --radius-card: 14px;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
