@@ -131,6 +131,14 @@ Prettier with defaults, ESLint with `@typescript-eslint/recommended`, and one Gi
 
 The ticket asked whether a solo 3-week build earns this. It does, for two reasons: a marker assessing engineering practice looks for exactly this and it is an afternoon, and a green/red signal on every push catches the broken build before it reaches the deploy you are relying on for the demo. What is **not** earned is a test job in CI until ticket-fog "testing strategy" decides there are tests worth running.
 
+### Amendment from sprint 1 (2026-08-13)
+
+**The dev API port is 4100, not 4000.** Port 4000 is occupied by the afrizone server on this machine, and the first smoke test silently hit *that* service instead — it answered `{"service":"afrizone-server"}` to a request meant for MindEase. Changed in `apps/api/.env`, `.env.example`, `src/lib/env.ts` and the Vite proxy target. Production is unaffected: Render injects `PORT`.
+
+**Postgres in dev too, not SQLite.** G9 said SQLite locally. Now that Neon exists, one provider and one migration history beats a dual-dialect setup where the committed SQL is not what production runs. Cost: a network connection is needed to run the database locally, which matters given HTTPS has been blocked on at least one network used from this machine.
+
+**`packages/shared` needs a build step.** With ESM, the API cannot import raw TypeScript from a workspace at runtime. The package now compiles to `dist/` with declarations, and `npm run dev` / `build` / `typecheck` all run `build:shared` first.
+
 ### Render web service — exact settings
 
 Added 2026-08-13. The npm-workspaces layout above is why these are not the defaults Render suggests.
